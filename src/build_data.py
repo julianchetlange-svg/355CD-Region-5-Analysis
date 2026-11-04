@@ -147,6 +147,24 @@ for loc in LOCS:
     tot = pharr * n / pharr_n if loc in ('033', '355', '355CD') else lp.get(loc, 0)
     df.loc[m, 'lp'] = tot / n
 
+# ---------- truck fuel = actual gallons by location, Nov 2025 - Oct 2026 (card accounts + tanks; user, Nov 4) ----------
+# Each location's trucks are scaled so its monthly gallons equal its row; split by each truck's own fuel history.
+FL = pd.read_excel(S + 'company/inputs/fuel_by_location.xlsx', sheet_name='Gallons', header=2, dtype={'Location': str})
+FL = FL[FL['Source'] == 'Fuel card']
+MC = [c for c in FL.columns if str(c).endswith('2027') and len(str(c)) == 8]
+FTGT = {r.Location.strip(): [float(v) for v in r[MC]] for _, r in FL.iterrows()}
+df['galW'] = None
+tr0 = df.cls == 'Truck'
+for loc in LOCS:
+    m = tr0 & (df['loc'] == loc) & (df.gal > 0); tg = FTGT.get(loc)
+    if tg is None or not m.any():
+        print('fuel match: no row or no fueled truck', loc, tg is not None, int(m.sum())); continue
+    base = df.loc[m, 'gal'].sum()
+    for i in df.index[m]:
+        mg = [x * df.at[i, 'gal'] / base for x in tg]; tot = sum(mg)
+        df.at[i, 'gal'] = tot; df.at[i, 'galW'] = [x * 12 / tot for x in mg]
+print('fuel matched gal', round(df.loc[tr0, 'gal'].sum()), 'target', round(sum(sum(FTGT[l]) for l in LOCS if l in FTGT)))
+
 # gallons per mile (own if plausible, else type median)
 tr = df.cls == 'Truck'
 df['gpm'] = np.where((df.miles > 0) & (df.gal > 0), df.gal / df.miles.replace(0, np.nan), np.nan)

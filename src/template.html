@@ -364,7 +364,7 @@ tr.tot .caret{color:var(--fg)}
     <ul class="rules">
       <li><b>Scope.</b> 125 active assets from the asset roster at 355CD (29), 355 Pharr Reload (11) and stores 015, 033, 037, 041, 088, 089, 093, 097, 100, 103, 108. Rio Truss (950) and 765 are excluded. The roster sets location and in-service date.</li>
       <li><b>Cost rules.</b> 355CD and 355 Reload: fuel + maintenance + depreciation + lease + registration, taxes, Geotab and Lytx. Stores: fuel + flat rate, plus $0.425 per mile for trucks. Trailers, forklifts and TMFLs at stores get only the flat rate plus fuel (propane for forklifts).</li>
-      <li><b>Fuel.</b> 12 months of WEX gallons (Oct 2025–Sep 2026; diesel, gasoline and DEF combined) × the 2027 blended monthly rate. Propane: AmeriGas gallons by location for the same months, split evenly across forklifts (033/355/355CD combined total split 3/3/7 by forklift count) × the propane planning price. TMFLs have no separate fuel.</li>
+      <li><b>Fuel.</b> Actual fuel-card gallons by location for Nov 2025–Oct 2026, month by month (same as the company-wide forecast), × the 2027 blended monthly rate. Each location's trucks are scaled to match their location's gallons, split by each truck's own WEX history; a moved truck takes its share with it. Propane: AmeriGas gallons by location for the same months, split evenly across forklifts (033/355/355CD combined total split 3/3/7 by forklift count) × the propane planning price. TMFLs have no separate fuel.</li>
       <li><b>Miles.</b> Geotab miles Oct 2025–Sep 2026; blank months are treated as missing, and the reported-month average × 12 is used. Loaner IDs (e.g. 033-765-694008-flb-LOANER) are matched on the asset number. 626003 uses predecessor 692009. 758005 uses its Jul–Sep run rate. 758011 and 626005 use the 355CD same-type average.</li>
       <li><b>Maintenance.</b> Vendor invoices Oct 2025–Sep 2026 (2025 and 2026 spend files, all invoice statuses, credits netted). Each asset's annual amount is spread across 2027 by the monthly pattern of Region 5 maintenance spend, Jan 2025–Sep 2026 (each year normalized, then averaged by calendar month); company-wide or flat timing can be chosen on this tab. Registration/inspection work orders ($5,442) are excluded because registration now comes from the fee file.</li>
       <li><b>Registration, taxes, Geotab and Lytx.</b> Monthly charges per asset from the fee file: registration 0.05% and taxes 0.0667% of original value per month, Geotab $26 and Lytx $36 per truck. Charged to 355CD and 355 Reload only; at stores they are built into the flat rate. The operating-cost view carries them for every asset because the company pays them wherever the asset sits.</li>
@@ -480,7 +480,7 @@ function run(assign) {
     const lp = a.cls === 'Forklift' ? a.lp + (lpPool[loc] && fkAt[loc] ? lpPool[loc] / fkAt[loc] : 0) : 0;
     const flat = S.p.flat[a.type] || 0;
     for (let i = 0; i < 12; i++) {
-      const tf = gal / 12 * S.p.fuelRate[i], ff = lp / 12 * S.p.lpRate[i];
+      const tf = gal / 12 * (a.galW ? a.galW[i] : 1) * S.p.fuelRate[i], ff = lp / 12 * S.p.lpRate[i];
       const maint = a.maint * mt / 12 * (S.p.maintSeason === 'flat' ? 1 : (DATA.maintSeason[S.p.maintSeason] || DATA.maintSeason.region)[i]), dep = a.dep * a.depElig[i], lease = a.lease;
       op['Truck fuel'][i] = tf; op['Forklift fuel'][i] = ff; op.Maintenance[i] = maint; op.Depreciation[i] = dep; op.Lease[i] = lease; op['Registration & taxes'][i] = a.reg; op['Geotab & Lytx'][i] = a.tel;
       ch['Truck fuel'][i] = tf; ch['Forklift fuel'][i] = ff;
