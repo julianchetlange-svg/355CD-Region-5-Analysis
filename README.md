@@ -21,3 +21,10 @@ Open `index.html` in a browser (or the GitHub Pages site). Scenario changes are 
 - `src/template.html` — dashboard source; `src/build_html.py` injects the data and logo to produce `index.html`.
 
 Assumptions and method are documented on the dashboard's **Assumptions & data** tab.
+
+## Company 2027 basis + final 355CD plan (Nov 30)
+
+- **Data** now comes from the company 2027 forecast (`src/build_from_company.py`, reading `../2027-fleet-forecast/data/data.json`): Nov 18 roster, 2027 fixed + variable flat rates (per mile / per hour with the service-reading hour corrections), new-unit maintenance backfill, actual fuel-card gallons, registration & inspections without ad valorem. Region 5's delivery, utilization, propane and seasonality inputs are kept in `inputs/region5_inputs.json`. Not included: the company budget adjustment lines and the 2027 replacement plan.
+- **Final 355CD plan (locked)** from `inputs/355CD_disband_2027.xlsx` is the default scenario: 23 moves within Region 5, 3 relocated out (242013, 599029, 626005), 5 terminated (380041, 380043, 747083, 14214, and 379007 replaced by 382058), and 355CD depreciation-only lines to 355.
+- **Moved trucks carry their own miles and fuel** (new default, per Julian): the earlier returned-deliveries mileage method is still available as a toggle on the Assumptions tab.
+- Result: location charges $2,583,448 baseline → $2,528,603 (−$55K); 355CD + 355 −$523K, stores +$468K. Region 5 operating cost −$129K (removals −$103K: terminated $73K company saving, relocated out $30K).

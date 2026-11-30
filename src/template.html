@@ -208,7 +208,7 @@ tr.tot .caret{color:var(--fg)}
     <img src="__LOGO__" alt="McCoy's Building Supply">
     <div class="ttl">
       <h1>Region 5 Fleet Forecast · 2027</h1>
-      <div class="sub">355CD Pharr Central Delivery, 355 Pharr Reload and 11 stores · 125 assets · baseline vs. reassignment scenario</div>
+      <div class="sub">355CD Pharr Central Delivery, 355 Pharr Reload and 11 stores · 123 assets · baseline vs. final 355CD plan</div>
     </div>
     <div class="tools">
       <span class="pill base" id="hdrStatus">Baseline only</span>
@@ -234,8 +234,8 @@ tr.tot .caret{color:var(--fg)}
   <div class="kpis" id="kpis"></div>
   <div class="panel">
     <div class="callout">
-      <div class="ch"><span class="eyebrow">Location charges</span><p><b>What each location is charged under the cost rules.</b> 355CD and 355 Reload carry fuel, maintenance, depreciation, lease, registration, taxes, Geotab and Lytx. Stores carry fuel, the fixed flat rate and $0.425 per truck mile. Moving an asset changes which rule applies, so this view moves money between locations.</p></div>
-      <div class="op"><span class="eyebrow">Operating cost</span><p><b>What McCoy's actually spends in Region 5.</b> Fuel, maintenance, depreciation, lease, registration, taxes and telematics for every Region 5 asset, wherever it sits. Flat rates and mileage charges are internal and left out. Only a real change in miles, fuel or fleet size moves this number.</p></div>
+      <div class="ch"><span class="eyebrow">Location charges</span><p><b>What each location is charged under the cost rules.</b> 355CD and 355 Reload carry fuel, maintenance, depreciation, lease, registration &amp; inspections, Geotab and Lytx. Stores carry fuel plus the 2027 fixed rate and variable rate (per mile or per hour). Moving an asset changes which rule applies, so this view moves money between locations.</p></div>
+      <div class="op"><span class="eyebrow">Operating cost</span><p><b>What McCoy's actually spends in Region 5.</b> Fuel, maintenance, depreciation, lease, registration &amp; inspections and telematics for every Region 5 asset, wherever it sits. Fixed and variable rates are internal and left out. Only a real change in miles, fuel or fleet size moves this number.</p></div>
     </div>
   </div>
   <div class="grid2">
@@ -265,7 +265,7 @@ tr.tot .caret{color:var(--fg)}
   <div class="grid2">
     <div class="panel">
       <div class="phead"><div><h2>Moves in this scenario</h2><p class="lede">Pick a new location for any asset in the table below. Costs, mileage and utilization update immediately using the destination's rules. Changes are kept in this browser only; use Export to Excel to save a copy and Import scenario to load one back.</p></div>
-        <span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn small sun xbtn" id="btnExport2" type="button">Export to Excel</button><button class="btn small" id="btnImport" type="button">Import scenario</button><input type="file" id="fileImport" accept=".xlsx,.xls" hidden><button class="btn small" id="btnCopyScen" type="button">Copy scenario</button><button class="btn small" id="btnOld" type="button" hidden>Restore my earlier moves</button><button class="btn small" id="btnPreset" type="button">Load starting scenario</button><button class="btn small" id="btnReset2" type="button">Reset scenario</button></span></div>
+        <span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn small sun xbtn" id="btnExport2" type="button">Export to Excel</button><button class="btn small" id="btnImport" type="button">Import scenario</button><input type="file" id="fileImport" accept=".xlsx,.xls" hidden><button class="btn small" id="btnCopyScen" type="button">Copy scenario</button><button class="btn small" id="btnOld" type="button" hidden>Restore my earlier moves</button><button class="btn small" id="btnPreset" type="button">Load final 355CD plan</button><button class="btn small" id="btnReset2" type="button">Reset scenario</button></span></div>
       <textarea id="scenText" hidden readonly rows="6" style="width:100%;margin-bottom:10px;font-family:var(--font-mono);font-size:12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--panel);color:var(--fg);padding:8px" aria-label="Scenario as text"></textarea>
       <div class="moves" id="movesList"></div>
     </div>
@@ -302,7 +302,7 @@ tr.tot .caret{color:var(--fg)}
 <section class="view" id="v-utilization" hidden>
   <div class="panel">
     <div class="phead"><div><h2>Store utilization, baseline vs. scenario</h2>
-      <p class="lede">Averages (utilization, cost per delivery, cost per mile) are the Jan–Sep 2026 figures held as annual. Totals are annualized ×12/9. Cost per delivery and per mile use the source definition: (flat-rate charges + fuel) ÷ deliveries or miles, with 2026 fuel cost per mile. The $0.425 mileage charge is shown on its own line. Utilization scales with deliveries per truck and is capped at 100%.</p></div>
+      <p class="lede">Averages (utilization, cost per delivery, cost per mile) are the Jan–Sep 2026 figures held as annual. Totals are annualized ×12/9. Cost per delivery and per mile use the source definition: (flat-rate charges + fuel) ÷ deliveries or miles, with 2026 fuel cost per mile. The change in per-mile variable charges is shown on its own line. Utilization scales with deliveries per truck and is capped at 100%.</p></div>
       <div class="seg" role="group" aria-label="Card filter" data-seg="ufilter"><button type="button" data-val="all">All locations</button><button type="button" data-val="changed">Changed only</button></div>
     </div>
   </div>
@@ -344,7 +344,7 @@ tr.tot .caret{color:var(--fg)}
         <div class="field"><label for="iMaint">Maintenance trend vs. last 12 months (%)</label><input id="iMaint" type="number" step="0.5"><small>Store spend fell about 13% year over year; 355CD rose 6%.</small></div>
         <div class="field"><label for="iSeason">Maintenance timing by month</label><select id="iSeason" style="padding:6px 8px;border:1px solid var(--line-strong);border-radius:6px;background:var(--panel);max-width:280px"><option value="region">Region 5 history (Jan 2025–Sep 2026)</option><option value="company">Company-wide history</option><option value="flat">Flat (annual ÷ 12)</option></select><small>Spreads each asset's annual maintenance by the historical monthly pattern. Annual totals do not change.</small></div>
         <div class="field"><label for="iVpt">033 Pharr: deliveries per added truck (per year)</label><input id="iVpt" type="number" step="1"><small>Pharr shares the 355CD site, so it takes 355CD volume one truck at a time. Default = 355CD annual deliveries ÷ 12 trucks.</small></div>
-        <div class="field"><label for="iMile">Store mileage charge ($ per mile)</label><input id="iMile" type="number" step="0.005"></div>
+        <div class="field"><label for="iCarry"><input id="iCarry" type="checkbox" style="width:auto;margin-right:6px">Moved trucks carry their own miles and fuel</label><small>On (final 355CD plan basis): a truck moving out of 355CD keeps its 2026 miles and fuel at its new location. Off: the earlier method, where stores take back 355CD deliveries at their own miles per delivery and the moved truck shares the store's miles.</small></div>
         
       </div>
       <div>
@@ -354,7 +354,7 @@ tr.tot .caret{color:var(--fg)}
         <div class="rate-grid" id="gLp"></div>
       </div>
       <div>
-        <h3 style="margin-bottom:8px">Store flat rates, $/month</h3>
+        <h3 style="margin-bottom:8px">2027 store rates (company basis): fixed $/month and variable rate</h3>
         <div class="tbl-wrap"><table id="tFlat"></table></div>
       </div>
     </div>
@@ -362,12 +362,14 @@ tr.tot .caret{color:var(--fg)}
   <div class="panel">
     <div class="phead"><h2>Method</h2></div>
     <ul class="rules">
-      <li><b>Scope.</b> 125 active assets from the asset roster at 355CD (29), 355 Pharr Reload (11) and stores 015, 033, 037, 041, 088, 089, 093, 097, 100, 103, 108. Rio Truss (950) and 765 are excluded. The roster sets location and in-service date.</li>
-      <li><b>Cost rules.</b> 355CD and 355 Reload: fuel + maintenance + depreciation + lease + registration, taxes, Geotab and Lytx. Stores: fuel + flat rate, plus $0.425 per mile for trucks. Trailers, forklifts and TMFLs at stores get only the flat rate plus fuel (propane for forklifts).</li>
+      <li><b>Scope.</b> 123 active assets from the Nov 18 roster at 355CD (29), 355 Pharr Reload (11) and stores 015, 033, 037, 041, 088, 089, 093, 097, 100, 103, 108, plus 5 depreciation-only lines (assets on the books but not on the roster). Rio Truss (950) and pool 765 are excluded; loaners that sit at stores are billed to their pool. The roster sets location and in-service date.</li>
+      <li><b>Final 355CD plan (locked Nov 30).</b> 355CD is disbanded on January 1, 2027, from the movement sheet: 23 units move within Region 5, 3 relocate out (242013 to pool 764, 599029 to 450, 626005 to 043), 380041 and 380043 are returned, 747083 and 14214 are sold, and 379007 at 108 is sold because 382058 from 355CD replaces it. 755026 (on risk hold) and BAL-045506 depreciation move to 355 Pharr Reload. This is the default scenario; Reset scenario returns to the baseline and Load final 355CD plan restores it.</li>
+      <li><b>Basis (Nov 30).</b> Rebuilt on the company 2027 budget basis: Nov 18 roster, 2027 flat rates, the same fuel, miles, hours, maintenance and depreciation per unit as the company forecast. Not included: the company's budget adjustment lines (the accounting revision, which sits above unit level) and the 2027 replacement plan. Loaners are billed to their pool (765 is outside this analysis). Ad valorem tax is not a fleet expense and is left out.</li>
+      <li><b>Cost rules.</b> 355CD and 355 Reload: fuel + maintenance + depreciation + lease + registration &amp; inspections + Geotab and Lytx (actual cost). Stores: fuel + the 2027 fixed rate by asset type + the variable rate: per mile for trucks, tractors and pickups, per hour for forklifts and TMFLs (each unit's own hours). Trailers get the fixed rate only.</li>
       <li><b>Fuel.</b> Actual fuel-card gallons by location for Nov 2025–Oct 2026, month by month (same as the company-wide forecast), × the 2027 blended monthly rate. Each location's trucks are scaled to match their location's gallons, split by each truck's own WEX history; a moved truck takes its share with it. Propane: AmeriGas gallons by location for the same months, split evenly across forklifts (033/355/355CD combined total split 3/3/7 by forklift count) × the propane planning price. TMFLs have no separate fuel.</li>
       <li><b>Miles.</b> Geotab miles Oct 2025–Sep 2026; blank months are treated as missing, and the reported-month average × 12 is used. Loaner IDs (e.g. 033-765-694008-flb-LOANER) are matched on the asset number. 626003 uses predecessor 692009. 758005 uses its Jul–Sep run rate. 758011 and 626005 use the 355CD same-type average.</li>
       <li><b>Maintenance.</b> Vendor invoices Oct 2025–Sep 2026 (2025 and 2026 spend files, all invoice statuses, credits netted). Each asset's annual amount is spread across 2027 by the monthly pattern of Region 5 maintenance spend, Jan 2025–Sep 2026 (each year normalized, then averaged by calendar month); company-wide or flat timing can be chosen on this tab. Registration/inspection work orders ($5,442) are excluded because registration now comes from the fee file.</li>
-      <li><b>Registration, taxes, Geotab and Lytx.</b> Monthly charges per asset from the fee file: registration 0.05% and taxes 0.0667% of original value per month, Geotab $26 and Lytx $36 per truck. Charged to 355CD and 355 Reload only; at stores they are built into the flat rate. The operating-cost view carries them for every asset because the company pays them wherever the asset sits.</li>
+      <li><b>Registration &amp; inspections, Geotab and Lytx.</b> Monthly charges per asset from the fee file (ad valorem tax excluded), Geotab $26 and Lytx $36 per truck. Charged to 355CD and 355 Reload only; at stores they are built into the fixed rate. The operating-cost view carries them for every asset because the company pays them wherever the asset sits.</li>
       <li><b>Depreciation.</b> Monthly amount from the March 2026 file (components such as wraps and kits summed by asset). New units: 758005/758011 $166,407.25 ÷ 60; 626003/626005 $71,123.99 ÷ 60. The in-service month is month 1; trucks and trailers stop after 60 months, forklifts and TMFLs after 84. Leased assets get no depreciation.</li>
       <li><b>Leases.</b> Fixed monthly rate from the lease file. 747104 ($250) and 747106 ($150) are on holding rentals. 380030, 380042, 380067 and 380068 are $316.03 a month (rates provided Oct 30). All leases run through Dec 2027.</li>
       <li><b>Forklift utilization.</b> Operating hours per forklift per day from DVIR readings through 10/14/2026, compared with the company store average of 3.339; forklift-required yard tickets Oct 2025–Sep 2026 over 307 business days. 355CD has no yard tickets, so its forklift hours scale with its remaining deliveries (deliveries per day over 307 days shown instead); 355 Reload has no data. Store moves spread the store's hours and tickets over the new forklift count.</li>
@@ -394,20 +396,28 @@ const REM = new Set(['TERM', 'OUT']);
 const REM_LABEL = {TERM: 'Terminated (sold / lease returned)', OUT: 'Relocated out of Region 5'};
 const locShort = id => id === 'TERM' ? 'Terminated' : id === 'OUT' ? 'Out of region' : id;
 const ASSETS = DATA.assets; const AMAP = Object.fromEntries(ASSETS.map(a => [a.id, a]));
-const CATS_CH = ['Truck fuel','Forklift fuel','Maintenance','Depreciation','Lease','Registration & taxes','Geotab & Lytx','Flat rate','Mileage charge'];
-const CATS_OP = ['Truck fuel','Forklift fuel','Maintenance','Depreciation','Lease','Registration & taxes','Geotab & Lytx'];
-const FIXED = ['Maintenance', 'Depreciation', 'Lease', 'Registration & taxes', 'Geotab & Lytx'];
+const CATS_CH = ['Truck fuel','Forklift fuel','Maintenance','Depreciation','Lease','Registration & inspections','Geotab & Lytx','Fixed rate','Variable rate'];
+const CATS_OP = ['Truck fuel','Forklift fuel','Maintenance','Depreciation','Lease','Registration & inspections','Geotab & Lytx'];
+const FIXED = ['Maintenance', 'Depreciation', 'Lease', 'Registration & inspections', 'Geotab & Lytx'];
 const N355 = ASSETS.filter(a => a.loc === '355CD' && a.cls === 'Truck').length;
 const SERVED_TOTAL = Object.values(DATA.served).reduce((s, v) => s + v, 0);
-const DEF = () => ({fuelRate: DATA.fuelRate.slice(), lpRate: DATA.lpRate.slice(), mileRate: DATA.mileRate,
+// 2027 flat rate (company basis, Nov 30): fixed $/month by type + variable $/mile (trucks, tractors, pickups) or $/hour (forklifts, TMFLs)
+const varUse = (a, m) => DATA.varPer[a.type] === 'Hour' ? (a.hrs != null ? a.hrs : (DATA.varAvg[a.type] || 0)) : DATA.varPer[a.type] === 'Mile' ? m / 12 : 0;
+const DEF = () => ({fuelRate: DATA.fuelRate.slice(), lpRate: DATA.lpRate.slice(), vr: Object.assign({}, DATA.varRate), carryMiles: true,
   maintTrend: 0, maintSeason: 'region', mileGrowth: 0, vpt: Math.round(SERVED_TOTAL / N355), flat: Object.assign({}, DATA.flat)});
-const KEY = 'r5fleet2027.v3';
-// Starting scenario: regional manager's planned changes (10 moved, 5 relocated out), all effective January 2027
-const PRESET = () => ({assign: {'241044': '037', '242012': '041', '243029': '093', '380043': '093', '384041': '355', '697033': '089', '699020': '100', '747083': '033', '749007': '041', '751014': '015',
-  '14214': 'OUT', '242013': 'OUT', '382052': 'OUT', '382058': 'OUT', '749002': 'OUT'}, eff: {}});
+const KEY = 'r5fleet2027.v4';   // v4: company 2027 basis + final 355CD plan (Nov 30)
+// Final 355CD plan (locked Nov 30, 2026): 355CD disbanded Jan 1, 2027 per inputs/355CD_disband_2027.xlsx.
+// Moves within Region 5; 242013 (pool 764), 599029 (450) and 626005 (043 Huntsville) relocate out of Region 5;
+// 380041 / 380043 (leased) returned, 747083 and 14214 sold; 379007 at 108 is sold, replaced by 382058 from 355CD.
+// 355CD depreciation-only lines (755026 on risk hold, BAL-045506) move to 355 Pharr Reload.
+const PRESET = () => ({assign: {'247025': '015', '482012': '015', '751014': '015', '13064': '033', '244020': '033', '386038': '033', '749002': '033',
+  '241044': '037', '758011': '037', '242012': '041', '484004': '041', '749007': '041', '697033': '089', '243029': '093', '758005': '093', '383052': '093',
+  '699020': '100', '382058': '108', '384041': '355', '384100': '355', '599031': '355', '747104': '355', '750012': '355',
+  'BOOK-BA-049675': '355', 'BOOK-BA-049777': '355', 'BOOK-BAL-045506': '355',
+  '242013': 'OUT', '599029': 'OUT', '626005': 'OUT', '380041': 'TERM', '380043': 'TERM', '747083': 'TERM', '14214': 'TERM', '379007': 'TERM'}, eff: {}});
 let S = {assign: PRESET().assign, volOv: {}, eff: PRESET().eff, p: DEF(), view: 'charge', dcase: 'scen', ufilter: 'all'};
-let OLD = null; try { for (const kk of ['r5fleet2027.v2', 'r5fleet2027.v1']) { const r1 = localStorage.getItem(kk); if (!r1) continue; const o1 = JSON.parse(r1); if (o1 && o1.assign && Object.keys(o1.assign).length) { OLD = o1; break; } } } catch (e) {}
-function loadState(o) { S = Object.assign(S, o); S.eff = o.eff || {}; S.volOv = o.volOv || {}; S.p = Object.assign(DEF(), o.p || {}); }
+let OLD = null; try { for (const kk of ['r5fleet2027.v3', 'r5fleet2027.v2', 'r5fleet2027.v1']) { const r1 = localStorage.getItem(kk); if (!r1) continue; const o1 = JSON.parse(r1); if (o1 && o1.assign && Object.keys(o1.assign).length) { OLD = o1; break; } } } catch (e) {}
+function loadState(o) { S = Object.assign(S, o); S.eff = o.eff || {}; S.volOv = o.volOv || {}; S.p = Object.assign(DEF(), o.p || {}); if ((o.p || {}).ratesVer !== DATA.ratesVer) { const d = DEF(); S.p.flat = d.flat; S.p.vr = d.vr; S.p.fuelRate = d.fuelRate; S.p.lpRate = d.lpRate; S.p.ratesVer = DATA.ratesVer; } delete S.p.mileRate; }
 try { const raw = localStorage.getItem(KEY); const o = raw ? JSON.parse(raw) : null;
   if (o) loadState(o); } catch (e) {}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
@@ -427,13 +437,16 @@ function el(tag, attrs, ...kids) { const e = document.createElement(tag); if (at
 
 /* ---------- model ---------- */
 function volumes(assign) {
-  // a store that ends up with more trucks than today takes over all of its 355CD deliveries, wherever the trucks came from
+  // a store that ends up with more trucks than today takes over all of its 355CD deliveries, wherever the trucks came from;
+  // if 355CD has no trucks left, every served store takes back all of its deliveries
   const moved = {};
   for (const a of ASSETS) { if (a.cls !== 'Truck') continue; const to = assign[a.id] || a.loc; if (to !== a.loc) { moved[a.loc] = (moved[a.loc] || 0) - 1; moved[to] = (moved[to] || 0) + 1; } }
+  // 355CD disbanded (no trucks left there): every served store takes back all of its 355CD deliveries (Nov 30)
+  const left355 = ASSETS.some(a => a.cls === 'Truck' && a.loc === '355CD' && (assign[a.id] || a.loc) === '355CD');
   const out = {};
   for (const s in DATA.served) {
     // 033 Pharr shares the 355CD site, so it takes volume one truck at a time; other stores take all of it
-    const auto = s === '033' ? Math.min(Math.max(0, moved[s] || 0) * S.p.vpt, DATA.served[s]) : (moved[s] || 0) > 0 ? DATA.served[s] : 0;
+    const auto = !left355 ? DATA.served[s] : s === '033' ? Math.min(Math.max(0, moved[s] || 0) * S.p.vpt, DATA.served[s]) : (moved[s] || 0) > 0 ? DATA.served[s] : 0;
     const ov = S.volOv[s];
     out[s] = {auto, trucks: moved[s] || 0, v: (ov === undefined || ov === null || ov === '') ? auto : Math.max(0, Math.min(+ov, DATA.served[s])), ov: !(ov === undefined || ov === null || ov === '')};
   }
@@ -450,6 +463,18 @@ function run(assign) {
   for (const s in vol) { const m = vol[s].v * DATA.metrics[s].mpd * g; target[s] += m; volMiles += m; }
   target['355CD'] -= volMiles;
   const miles = {}; const unalloc = {}; const absorbGpm = {};
+  if (S.p.carryMiles) {
+    // Final-plan basis (Julian, Nov 24/30): a moved truck carries its own miles and fuel to its new location; the store's trucks keep theirs.
+    // Only trucks that leave Region 5 (terminated / relocated out) hand their miles to the trucks that stay at their old location.
+    ASSETS.forEach(a => { if (a.cls === 'Truck' && !REM.has(locOf(a))) miles[a.id] = b[a.id]; });
+    for (const l of LOCS) {
+      const gone = ASSETS.filter(a => a.cls === 'Truck' && a.loc === l.id && REM.has(locOf(a))), dm = gone.reduce((s, a) => s + b[a.id], 0);
+      if (dm <= 0) continue;
+      const stay = ASSETS.filter(a => a.cls === 'Truck' && a.loc === l.id && locOf(a) === l.id), sb = stay.reduce((s, a) => s + b[a.id], 0);
+      if (sb > 0) { const gOut = gone.reduce((s, a) => s + b[a.id] * a.gpm, 0) / dm; stay.forEach(a => { miles[a.id] += dm * b[a.id] / sb; absorbGpm[a.id] = gOut; }); }
+      else unalloc[l.id] = dm;
+    }
+  } else
   for (const l of LOCS) {
     const present = ASSETS.filter(a => a.cls === 'Truck' && locOf(a) === l.id);
     const stayed = present.filter(a => a.loc === l.id), arrived = present.filter(a => a.loc !== l.id);
@@ -482,10 +507,10 @@ function run(assign) {
     for (let i = 0; i < 12; i++) {
       const tf = gal / 12 * (a.galW ? a.galW[i] : 1) * S.p.fuelRate[i], ff = lp / 12 * S.p.lpRate[i];
       const maint = a.maint * mt / 12 * (S.p.maintSeason === 'flat' ? 1 : (DATA.maintSeason[S.p.maintSeason] || DATA.maintSeason.region)[i]), dep = a.dep * a.depElig[i], lease = a.lease;
-      op['Truck fuel'][i] = tf; op['Forklift fuel'][i] = ff; op.Maintenance[i] = maint; op.Depreciation[i] = dep; op.Lease[i] = lease; op['Registration & taxes'][i] = a.reg; op['Geotab & Lytx'][i] = a.tel;
+      op['Truck fuel'][i] = tf; op['Forklift fuel'][i] = ff; op.Maintenance[i] = maint; op.Depreciation[i] = dep; op.Lease[i] = lease; op['Registration & inspections'][i] = a.reg; op['Geotab & Lytx'][i] = a.tel;
       ch['Truck fuel'][i] = tf; ch['Forklift fuel'][i] = ff;
-      if (central) { ch.Maintenance[i] = maint; ch.Depreciation[i] = dep; ch.Lease[i] = lease; ch['Registration & taxes'][i] = a.reg; ch['Geotab & Lytx'][i] = a.tel; }
-      else { ch['Flat rate'][i] = flat; if (a.cls === 'Truck') ch['Mileage charge'][i] = m / 12 * S.p.mileRate; }
+      if (central) { ch.Maintenance[i] = maint; ch.Depreciation[i] = dep; ch.Lease[i] = lease; ch['Registration & inspections'][i] = a.reg; ch['Geotab & Lytx'][i] = a.tel; }
+      else { ch['Fixed rate'][i] = flat; ch['Variable rate'][i] = varUse(a, m) * (S.p.vr[a.type] || 0); }
     }
     return {a, loc, miles: m, gal, lp, ch, op, parts: [{loc, ch, op}]};
   });
@@ -535,7 +560,7 @@ function utilization(base, scen) {
       cpm: (M.fleetCharge + M.fuel) / M.miles, cpm2: mi2 ? (FC2 + fuel2) / mi2 : NaN,
       ta: M.timeAway, ta2: Math.min(1, M.timeAway * scale), da: M.daysActive, da2: Math.min(1, M.daysActive * scale),
       dd: M.dailyDel, dd2: M.dailyDel * r, dpt: N ? M.deliveries / N : 0, dpt2: N2 ? D2 / N2 : 0,
-      milech: dMi * S.p.mileRate});
+      milech: dMi * (() => { const t = trucksAt(scen, id).filter(r => DATA.varPer[r.a.type] === 'Mile'); return t.length ? t.reduce((s, r) => s + (S.p.vr[r.a.type] || 0), 0) / t.length : (S.p.vr["24' TA Flatbed"] || 0); })()});
   }
   return out;
 }
@@ -745,7 +770,7 @@ function renderUtil() {
     const mt = el('div', {class: 'meter'}); mt.innerHTML = `<i style="width:${Math.min(100, u.ta * 100)}%;background:var(--s-base);opacity:.55"></i><i style="width:${Math.min(100, (u.ta2 || 0) * 100)}%;height:4px;top:2px;background:var(--s-scen)"></i>`;
     m.append(mt); c.append(m);
     const notes = [];
-    if (u.id !== '355CD' && u.milech && Math.abs(u.milech) > 0.5) notes.push(`Mileage charge change: <b>${sgn(u.milech)}</b> / yr at $${S.p.mileRate.toFixed(3)} per mile (not in cost per delivery).`);
+    if (u.id !== '355CD' && u.milech && Math.abs(u.milech) > 0.5) notes.push(`Variable (per-mile) charge change: <b>${sgn(u.milech)}</b> / yr at the 2027 per-mile rates (not in cost per delivery).`);
     if (u.id === '355CD') notes.push(`Weight utilization ${pct(u.M.weight)} and ${u.M.delPerTrip.toFixed(2)} deliveries per trip are held constant.`);
     else if (!DATA.served[u.id]) notes.push('No 355CD deliveries to this store, so an added truck brings no new volume.');
     else notes.push(`355CD delivers ${f0.format(DATA.served[u.id])} a year here. Weight utilization ${pct(u.M.weight)} and ${u.M.delPerTrip.toFixed(2)} deliveries per trip are held constant.`);
@@ -828,14 +853,14 @@ function renderDetail() {
 function renderAssumptions() {
   const p = S.p;
   const setv = (id, v) => { const e = document.getElementById(id); if (document.activeElement !== e) e.value = v; };
-  setv('iGrowth', p.mileGrowth); setv('iSeason', p.maintSeason || 'region'); setv('iMaint', p.maintTrend); setv('iMile', p.mileRate); setv('iVpt', p.vpt); 
+  setv('iGrowth', p.mileGrowth); setv('iSeason', p.maintSeason || 'region'); setv('iMaint', p.maintTrend); setv('iVpt', p.vpt); document.getElementById('iCarry').checked = !!p.carryMiles; 
   const grid = (id, arr, key) => { const g = document.getElementById(id); if (g.childElementCount) { arr.forEach((v, i) => { const e = g.querySelectorAll('input')[i]; if (document.activeElement !== e) e.value = v; }); return; }
     arr.forEach((v, i) => { const lab = el('label', {text: MONTHS[i]}); const inp = el('input', {type: 'number', step: '0.001', id: key + i, value: v}); inp.addEventListener('change', () => { const x = parseFloat(inp.value); if (!isNaN(x) && x >= 0) { S.p[key][i] = x; changed('Rate updated'); } }); lab.append(inp); g.append(lab); }); };
   grid('gFuel', p.fuelRate, 'fuelRate'); grid('gLp', p.lpRate, 'lpRate');
   const tf = document.getElementById('tFlat'); if (!tf.childElementCount) {
     const used = [...new Set(ASSETS.map(a => a.type))].sort();
-    tf.innerHTML = '<thead><tr><th>Asset type</th><th class="n">In scope</th><th class="n">$/month</th></tr></thead>'; const tb = el('tbody');
-    used.forEach((ty, i) => { const tr = el('tr'); tr.innerHTML = `<td>${esc(ty)}</td><td class="n">${ASSETS.filter(a => a.type === ty).length}</td><td class="n"></td>`; const inp = el('input', {type: 'number', step: '0.01', id: 'flat' + i, 'aria-label': 'Flat rate ' + ty}); inp.style.cssText = 'width:96px;padding:4px 6px;border:1px solid var(--line-strong);border-radius:6px;background:var(--panel);text-align:right'; inp.value = p.flat[ty]; inp.dataset.t = ty; inp.addEventListener('change', () => { const x = parseFloat(inp.value); if (!isNaN(x) && x >= 0) { S.p.flat[ty] = x; changed('Flat rate updated'); } }); tr.lastChild.append(inp); tb.append(tr); });
+    tf.innerHTML = '<thead><tr><th>Asset type</th><th class="n">In scope</th><th class="n">Fixed $/month</th><th class="n">Variable</th></tr></thead>'; const tb = el('tbody');
+    used.forEach((ty, i) => { const tr = el('tr'); tr.innerHTML = `<td>${esc(ty)}</td><td class="n">${ASSETS.filter(a => a.type === ty).length}</td><td class="n"></td><td class="n" style="white-space:nowrap">${DATA.varPer[ty] ? `$${(p.vr[ty] || 0).toFixed(4)} /${DATA.varPer[ty] === 'Hour' ? 'hr' : 'mi'}` : '–'}</td>`; const inp = el('input', {type: 'number', step: '0.01', id: 'flat' + i, 'aria-label': 'Flat rate ' + ty}); inp.style.cssText = 'width:96px;padding:4px 6px;border:1px solid var(--line-strong);border-radius:6px;background:var(--panel);text-align:right'; inp.value = p.flat[ty]; inp.dataset.t = ty; inp.addEventListener('change', () => { const x = parseFloat(inp.value); if (!isNaN(x) && x >= 0) { S.p.flat[ty] = x; changed('Flat rate updated'); } }); tr.lastChild.append(inp); tb.append(tr); });
     tf.append(tb);
   } else tf.querySelectorAll('input').forEach(i => { if (document.activeElement !== i) i.value = p.flat[i.dataset.t]; });
   const tg = document.getElementById('tFlags'); if (!tg.childElementCount) {
@@ -877,11 +902,12 @@ document.getElementById('btnCopyScen').addEventListener('click', () => {
   try { navigator.clipboard.writeText(txt).then(() => toast(`${ids.length} changes copied`), () => toast('Copy was blocked; the list is shown below to copy by hand')); } catch (e) { toast('Copy was blocked'); }
   const box = document.getElementById('scenText'); box.value = txt; box.hidden = false; box.select();
 });
-document.getElementById('btnPreset').addEventListener('click', () => { const pr = PRESET(); S.assign = pr.assign; S.eff = pr.eff; S.volOv = {}; changed('Starting scenario loaded'); });
+document.getElementById('iCarry').addEventListener('change', e => { S.p.carryMiles = e.target.checked; changed(e.target.checked ? 'Moved trucks carry their own miles' : 'Stores take back 355CD deliveries at their own miles per delivery'); });
+document.getElementById('btnPreset').addEventListener('click', () => { const pr = PRESET(); S.assign = pr.assign; S.eff = pr.eff; S.volOv = {}; changed('Final 355CD plan loaded'); });
 document.getElementById('btnReset').addEventListener('click', resetScenario);
 document.getElementById('btnReset2').addEventListener('click', resetScenario);
 document.getElementById('btnResetA').addEventListener('click', () => { S.p = DEF(); document.getElementById('gFuel').innerHTML = ''; document.getElementById('gLp').innerHTML = ''; document.getElementById('tFlat').innerHTML = ''; changed('Default inputs restored'); });
-[['iGrowth', 'mileGrowth'], ['iMaint', 'maintTrend'], ['iMile', 'mileRate'], ['iVpt', 'vpt']].forEach(([id, k]) => document.getElementById(id).addEventListener('change', e => { const x = parseFloat(e.target.value); if (!isNaN(x)) { S.p[k] = k === 'vpt' ? Math.max(0, Math.round(x)) : x; changed('Input updated'); } }));
+[['iGrowth', 'mileGrowth'], ['iMaint', 'maintTrend'], ['iVpt', 'vpt']].forEach(([id, k]) => document.getElementById(id).addEventListener('change', e => { const x = parseFloat(e.target.value); if (!isNaN(x)) { S.p[k] = k === 'vpt' ? Math.max(0, Math.round(x)) : x; changed('Input updated'); } }));
 ['fLoc', 'fCls', 'fMoved'].forEach(id => document.getElementById(id).addEventListener('change', renderAssets));
 document.getElementById('fQ').addEventListener('input', renderAssets);
 document.getElementById('dCat').addEventListener('change', renderDetail);
@@ -995,10 +1021,10 @@ function exportExcel() {
   XLSX.utils.book_append_sheet(wb, wsF, 'Forklift utilization');
   // Inputs (re-importable)
   const ip = [['Key', 'Input', 'Value']];
-  ip.push(['mileGrowth', 'Truck mileage change vs last 12 months (%)', S.p.mileGrowth], ['maintTrend', 'Maintenance trend (%)', S.p.maintTrend], ['maintSeason', 'Maintenance timing (region / company / flat)', S.p.maintSeason || 'region'], ['mileRate', 'Store mileage charge ($/mile)', S.p.mileRate], ['vpt', '033 Pharr deliveries per added truck (per year)', S.p.vpt]);
+  ip.push(['mileGrowth', 'Truck mileage change vs last 12 months (%)', S.p.mileGrowth], ['maintTrend', 'Maintenance trend (%)', S.p.maintTrend], ['maintSeason', 'Maintenance timing (region / company / flat)', S.p.maintSeason || 'region'], ['carryMiles', 'Moved trucks carry their own miles and fuel (1 = yes, 0 = no)', S.p.carryMiles ? 1 : 0], ['vpt', '033 Pharr deliveries per added truck (per year)', S.p.vpt]);
   MONTHS.forEach((m, i) => ip.push(['fuelRate.' + i, 'Blended fuel rate ' + m + ' 2027 ($/gal)', S.p.fuelRate[i]]));
   MONTHS.forEach((m, i) => ip.push(['lpRate.' + i, 'Propane price ' + m + ' 2027 ($/gal)', S.p.lpRate[i]]));
-  Object.keys(S.p.flat).sort().forEach(ty => ip.push(['flat.' + ty, 'Flat rate ' + ty + ' ($/month)', S.p.flat[ty]]));
+  Object.keys(S.p.flat).sort().forEach(ty => ip.push(['flat.' + ty, 'Fixed rate ' + ty + ' ($/month)', S.p.flat[ty]])); Object.keys(S.p.vr).sort().forEach(ty => ip.push(['vr.' + ty, 'Variable rate ' + ty + ' ($/' + (DATA.varPer[ty] || '').toLowerCase() + ')', S.p.vr[ty]]));
   XLSX.utils.book_append_sheet(wb, mkSheet(ip, [], [26, 44, 12]), 'Inputs');
   const stamp = new Date(); const fn = `Region5_Fleet_Scenario_${stamp.getFullYear()}-${String(stamp.getMonth() + 1).padStart(2, '0')}-${String(stamp.getDate()).padStart(2, '0')}.xlsx`;
   let framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
@@ -1026,7 +1052,7 @@ function importExcel(file) {
       if (wv) XLSX.utils.sheet_to_json(wv, {defval: ''}).forEach(r => { const s = String(r['Store']).padStart(3, '0'); if (DATA.served[s] !== undefined && r['Override'] !== '' && r['Override'] != null) volOv[s] = +r['Override']; });
       const wi = wb.Sheets['Inputs'];
       if (wi) { const p = DEF(); XLSX.utils.sheet_to_json(wi, {defval: ''}).forEach(r => { const k = String(r['Key']); if (k === 'maintSeason') { const sv = String(r['Value']).trim(); if (['region', 'company', 'flat'].includes(sv)) p.maintSeason = sv; return; } const v = parseFloat(r['Value']); if (isNaN(v)) return;
-        if (k.startsWith('fuelRate.')) p.fuelRate[+k.split('.')[1]] = v; else if (k.startsWith('lpRate.')) p.lpRate[+k.split('.')[1]] = v; else if (k.startsWith('flat.')) { const ty = k.slice(5); if (ty in p.flat) p.flat[ty] = v; } else if (k in p) p[k] = v; });
+        if (k.startsWith('fuelRate.')) p.fuelRate[+k.split('.')[1]] = v; else if (k.startsWith('lpRate.')) p.lpRate[+k.split('.')[1]] = v; else if (k.startsWith('flat.')) { const ty = k.slice(5); if (ty in p.flat) p.flat[ty] = v; } else if (k.startsWith('vr.')) { (p.vr = p.vr || {})[k.slice(3)] = v; } else if (k in p) p[k] = v; });
         S.p = p; ['gFuel', 'gLp', 'tFlat'].forEach(id => document.getElementById(id).innerHTML = ''); }
       S.assign = assign; S.eff = eff; S.volOv = volOv;
       changed(`Loaded ${Object.keys(assign).length} changes from ${file.name}` + (skipped.length ? ` (skipped ${skipped.length}: ${skipped.slice(0, 5).join(', ')})` : ''));
