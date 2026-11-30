@@ -363,7 +363,7 @@ tr.tot .caret{color:var(--fg)}
     <div class="phead"><h2>Method</h2></div>
     <ul class="rules">
       <li><b>Scope.</b> 123 active assets from the Nov 18 roster at 355CD (29), 355 Pharr Reload (11) and stores 015, 033, 037, 041, 088, 089, 093, 097, 100, 103, 108, plus 5 depreciation-only lines (assets on the books but not on the roster). Rio Truss (950) and pool 765 are excluded; loaners that sit at stores are billed to their pool. The roster sets location and in-service date.</li>
-      <li><b>Final 355CD plan (locked Nov 30).</b> 355CD is disbanded on January 1, 2027, from the movement sheet: 23 units move within Region 5, 3 relocate out (242013 to pool 764, 599029 to 450, 626005 to 043), 380041 and 380043 are returned, 747083 and 14214 are sold, and 379007 at 108 is sold because 382058 from 355CD replaces it. 755026 (on risk hold) and BAL-045506 depreciation move to 355 Pharr Reload. This is the default scenario; Reset scenario returns to the baseline and Load final 355CD plan restores it.</li>
+      <li><b>Final 355CD plan (locked Nov 30).</b> 355CD is disbanded on January 1, 2027, from the movement sheet: 22 units move from 355CD to other Region 5 locations (plus 699020 from 037 to 100), 3 relocate out (242013 to pool 764, 599029 to 450, 626005 to 043), 380041 and 380043 are returned, 747083 and 14214 are sold, and 379007 at 108 is sold because 382058 from 355CD replaces it. 755026 (on risk hold) and BAL-045506 depreciation move to 355 Pharr Reload. This is the default scenario; Reset scenario returns to the baseline and Load final 355CD plan restores it.</li>
       <li><b>Basis (Nov 30).</b> Rebuilt on the company 2027 budget basis: Nov 18 roster, 2027 flat rates, the same fuel, miles, hours, maintenance and depreciation per unit as the company forecast. Not included: the company's budget adjustment lines (the accounting revision, which sits above unit level) and the 2027 replacement plan. Loaners are billed to their pool (765 is outside this analysis). Ad valorem tax is not a fleet expense and is left out.</li>
       <li><b>Cost rules.</b> 355CD and 355 Reload: fuel + maintenance + depreciation + lease + registration &amp; inspections + Geotab and Lytx (actual cost). Stores: fuel + the 2027 fixed rate by asset type + the variable rate: per mile for trucks, tractors and pickups, per hour for forklifts and TMFLs (each unit's own hours). Trailers get the fixed rate only.</li>
       <li><b>Fuel.</b> Actual fuel-card gallons by location for Nov 2025–Oct 2026, month by month (same as the company-wide forecast), × the 2027 blended monthly rate. Each location's trucks are scaled to match their location's gallons, split by each truck's own WEX history; a moved truck takes its share with it. Propane: AmeriGas gallons by location for the same months, split evenly across forklifts (033/355/355CD combined total split 3/3/7 by forklift count) × the propane planning price. TMFLs have no separate fuel.</li>
@@ -407,7 +407,7 @@ const DEF = () => ({fuelRate: DATA.fuelRate.slice(), lpRate: DATA.lpRate.slice()
   maintTrend: 0, maintSeason: 'region', mileGrowth: 0, vpt: Math.round(SERVED_TOTAL / N355), flat: Object.assign({}, DATA.flat)});
 const KEY = 'r5fleet2027.v4';   // v4: company 2027 basis + final 355CD plan (Nov 30)
 // Final 355CD plan (locked Nov 30, 2026): 355CD disbanded Jan 1, 2027 per inputs/355CD_disband_2027.xlsx.
-// Moves within Region 5; 242013 (pool 764), 599029 (450) and 626005 (043 Huntsville) relocate out of Region 5;
+// 22 moves from 355CD within Region 5 plus 699020 (037 to 100); 242013 (pool 764), 599029 (450) and 626005 (043 Huntsville) relocate out of Region 5;
 // 380041 / 380043 (leased) returned, 747083 and 14214 sold; 379007 at 108 is sold, replaced by 382058 from 355CD.
 // 355CD depreciation-only lines (755026 on risk hold, BAL-045506) move to 355 Pharr Reload.
 const PRESET = () => ({assign: {'247025': '015', '482012': '015', '751014': '015', '13064': '033', '244020': '033', '386038': '033', '749002': '033',
@@ -620,8 +620,10 @@ function recompute() { BASE = run({}); SCEN = runEff(S.assign); }
 function nMoved() { return Object.keys(S.assign).filter(k => S.assign[k] && S.assign[k] !== AMAP[k].loc).length; }
 function renderHeader() {
   const n = nMoved(); const h = document.getElementById('hdrStatus');
-  const nr = Object.keys(S.assign).filter(k => REM.has(S.assign[k])).length, nm = n - nr;
-  h.className = 'pill ' + (n ? 'scen' : 'base'); h.textContent = n ? 'Scenario: ' + [nm ? `${nm} moved` : '', nr ? `${nr} removed` : ''].filter(Boolean).join(', ') : 'Baseline only';
+  const nr = Object.keys(S.assign).filter(k => REM.has(S.assign[k])).length;
+  const mv = Object.keys(S.assign).filter(k => S.assign[k] && S.assign[k] !== AMAP[k].loc && !REM.has(S.assign[k]) && AMAP[k].status !== 'Book only');
+  const m355 = mv.filter(k => AMAP[k].loc === '355CD').length, mOth = mv.length - m355;
+  h.className = 'pill ' + (n ? 'scen' : 'base'); h.textContent = n ? 'Scenario: ' + [m355 ? `${m355} moved from 355CD` : '', mOth ? `${mOth} other moved` : '', nr ? `${nr} removed` : ''].filter(Boolean).join(', ') : 'Baseline only';
   ['btnReset', 'btnReset2'].forEach(id => document.getElementById(id).disabled = !n && !Object.keys(S.volOv).length);
 }
 function kpi(cls, eb, v, d) { const k = el('div', {class: 'kpi ' + (cls || '')}); k.append(el('span', {class: 'eyebrow', text: eb})); const vv = el('div', {class: 'v'}); vv.innerHTML = v; k.append(vv); const dd = el('div', {class: 'd'}); dd.innerHTML = d; k.append(dd); return k; }
