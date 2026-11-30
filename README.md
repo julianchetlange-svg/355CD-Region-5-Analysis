@@ -28,3 +28,43 @@ Assumptions and method are documented on the dashboard's **Assumptions & data** 
 - **Final 355CD plan (locked)** from `inputs/355CD_disband_2027.xlsx` is the default scenario: 23 moves within Region 5, 3 relocated out (242013, 599029, 626005), 5 terminated (380041, 380043, 747083, 14214, and 379007 replaced by 382058), and 355CD depreciation-only lines to 355.
 - **Moved trucks carry their own miles and fuel** (new default, per Julian): the earlier returned-deliveries mileage method is still available as a toggle on the Assumptions tab.
 - Result: location charges $2,583,448 baseline → $2,528,603 (−$55K); 355CD + 355 −$523K, stores +$468K. Region 5 operating cost −$129K (removals −$103K: terminated $73K company saving, relocated out $30K).
+
+### Final 355CD plan: every unit (effective January 1, 2027)
+
+| Unit | Type | From | To | Treatment |
+|---|---|---|---|---|
+| 247025 | Truck Mounted Forklift | 355CD | 015 Harlingen | Move (flat rate) |
+| 482012 | Flatbed Trailer | 355CD | 015 Harlingen | Move (flat rate) |
+| 751014 | Tractor TA | 355CD | 015 Harlingen | Move (flat rate) |
+| 13064 | Flatbed Trailer | 355CD | 033 Pharr | Move (flat rate) |
+| 244020 | Truck Mounted Forklift | 355CD | 033 Pharr | Move (flat rate) |
+| 386038 | 6K Yard Forklift | 355CD | 033 Pharr | Move (flat rate) |
+| 749002 | Tractor TA | 355CD | 033 Pharr | Move (flat rate) |
+| 241044 | Truck Mounted Forklift | 355CD | 037 Brownsville | Move (flat rate) |
+| 758011 | 24' TA Flatbed | 355CD | 037 Brownsville | Move (flat rate) |
+| 242012 | Truck Mounted Forklift | 355CD | 041 Laredo | Move (flat rate) |
+| 484004 | Flatbed Trailer | 355CD | 041 Laredo | Move (flat rate) |
+| 749007 | Tractor TA | 355CD | 041 Laredo | Move (flat rate) |
+| 697033 | 20' Slide Flatbed | 355CD | 089 Mission | Move (flat rate) |
+| 243029 | Truck Mounted Forklift | 355CD | 093 Weslaco | Move (flat rate) |
+| 758005 | 24' TA Flatbed | 355CD | 093 Weslaco | Move (flat rate) |
+| 383052 | 6K Yard Forklift | 355CD | 093 Weslaco | Move (flat rate) |
+| 699020 | 20' Slide Flatbed | 037 Brownsville | 100 Edinburg | Move (flat rate) |
+| 382058 | 6K Yard Forklift | 355CD | 108 Rio Grande City | Move (flat rate); replaces 379007 |
+| 384041 | 8K Yard Forklift | 355CD | 355 Pharr Reload | Move (P&L, actual cost) |
+| 384100 | 8K Boxcar Forklift | 355CD | 355 Pharr Reload | Move (P&L, actual cost) |
+| 599031 | Pickup | 355CD | 355 Pharr Reload | Move (P&L, actual cost) |
+| 747104 | 24' Conveyor (leased, holding rental) | 355CD | 355 Pharr Reload | Move (P&L, actual cost) |
+| 750012 | 16' Conveyor | 355CD | 355 Pharr Reload | Move (P&L, actual cost) |
+| 242013 | Truck Mounted Forklift | 355CD | Pool 764 (Region 4) | Relocated out of Region 5; replaces 241011 |
+| 599029 | Pickup | 355CD | 450 Millwork | Relocated out of Region 5; replaces 599007 |
+| 626005 | 20' Slide Flatbed | 355CD | 043 Huntsville | Relocated out of Region 5; replaces 694010 |
+| 380041 | 6K Yard Forklift (leased) | 355CD | — | Terminated: lease returned |
+| 380043 | 6K Yard Forklift (leased) | 355CD | — | Terminated: lease returned |
+| 747083 | Tractor TA | 355CD | — | Terminated: sold Jan 2027 (its ordered replacement goes to 752003 at 353) |
+| 14214 | Flatbed Trailer | 355CD | — | Terminated: sold Jan 2027 |
+| 379007 | 6K Yard Forklift | 108 Rio Grande City | — | Terminated: sold Jan 2027, replaced by 382058 |
+| BA-049675 / BA-049777 | 755026 (risk hold) depreciation | 355CD | 355 Pharr Reload | Depreciation only |
+| BAL-045506 | Depreciation-only line | 355CD | 355 Pharr Reload | Depreciation only |
+
+All 29 units at 355CD are accounted for. The source sheet is `inputs/355CD_disband_2027.xlsx`.
